@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GentryMiddleCPS</title>
+
+    <!-- Cool font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="index.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #080808;
+            color: white;
+            font-family: "Orbitron", sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Top navigation */
+        .bar {
+            width: 100%;
+            padding: 18px 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            background: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid #222;
+        }
+
+        /* Spinning logo */
+        .logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(135deg, #00ff88, #0066ff);
+            box-shadow:
+                0 0 10px #00ff88,
+                0 0 25px rgba(0, 255, 136, 0.5);
+
+            animation: spin 4s linear infinite;
+            flex-shrink: 0;
+        }
+
+        .logo span {
+            font-size: 17px;
+            font-weight: 900;
+            color: white;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Main title */
+        .main_title a {
+            color: white;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 2px;
+
+            text-shadow:
+                0 0 5px #00ff88,
+                0 0 15px rgba(0, 255, 136, 0.6);
+        }
+
+        .button {
+            padding: 10px 15px;
+            cursor: pointer;
+            color: #ccc;
+            transition: 0.2s;
+        }
+
+        .button:hover {
+            color: #00ff88;
+        }
+
+        /* Center content */
+        .container {
+            width: min(900px, 92%);
+            margin: 120px auto 0;
+            text-align: center;
+        }
+
+        .title {
+            font-size: clamp(35px, 7vw, 75px);
+            font-weight: 900;
+            letter-spacing: 5px;
+            margin-bottom: 45px;
+
+            animation: titleFloat 3s ease-in-out infinite;
+
+            text-shadow:
+                0 0 8px #00ff88,
+                0 0 20px #00ff88,
+                0 0 40px rgba(0, 255, 136, 0.45);
+        }
+
+        @keyframes titleFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* Proxy URL bar */
+        .proxy-box {
+            width: 100%;
+            padding: 8px;
+            border-radius: 16px;
+
+            background: #111;
+            border: 1px solid #333;
+
+            display: flex;
+            align-items: center;
+
+            box-shadow:
+                0 0 15px rgba(0, 255, 136, 0.08),
+                inset 0 0 10px rgba(255, 255, 255, 0.02);
+        }
+
+        .proxy-icon {
+            padding: 0 14px;
+            font-size: 20px;
+            color: #00ff88;
+        }
+
+        .proxy-box input {
+            flex: 1;
+            height: 48px;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: white;
+            font-family: "Orbitron", sans-serif;
+            font-size: 14px;
+        }
+
+        .proxy-box input::placeholder {
+            color: #777;
+        }
+
+        .go-button {
+            height: 48px;
+            padding: 0 25px;
+            border: none;
+            border-radius: 11px;
+
+            background: #00ff88;
+            color: #050505;
+
+            font-family: "Orbitron", sans-serif;
+            font-weight: 900;
+
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .go-button:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.6);
+        }
+
+        .subtitle {
+            margin-top: 18px;
+            color: #666;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 600px) {
+            .bar {
+                padding: 15px;
+                gap: 12px;
+            }
+
+            .button {
+                display: none;
+            }
+
+            .container {
+                margin-top: 80px;
+            }
+
+            .proxy-box input {
+                font-size: 12px;
+            }
+
+            .go-button {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bar">
+
+        <div class="logo">
+            <span>GM</span>
+        </div>
+
+        <div class="main_title">
+            <a href="/">GentryMiddleCPS</a>
+        </div>
+
+        <div class="button games">
+            <a href="games.html">Games</a>
+        </div>
+
+        <div class="button ytlink"
+             onclick="quickLink('hvtrs8%2F-wuw%2Cymuvu%60e%2Ccmm-')">
+            YouTube
+        </div>
+
+        <div class="button tabconfig"
+             onclick="settings()">
+            Tab Config
+        </div>
+
+        <div class="button updates_btn"
+             onclick="updates()">
+            Updates
+        </div>
+
+    </div>
+
+
+    <main class="container">
+
+        <div class="title">
+            GentryMiddleCPS
+        </div>
+
+        <!-- Proxy URL bar -->
+        <form id="proxyForm" class="proxy-box">
+
+            <div class="proxy-icon">
+                🔒
+            </div>
+
+            <input
+                id="urlInput"
+                type="text"
+                autocomplete="off"
+                placeholder="Search or enter a URL..."
+            >
+
+            <button class="go-button" type="submit">
+                GO
+            </button>
+
+        </form>
+
+        <div class="subtitle">
+            ENTER A URL TO BROWSE
+        </div>
+
+    </main>
+
+
+    <!-- Ultraviolet -->
+    <script src="uv/uv.bundle.js"></script>
+    <script src="uv/uv.config.js"></script>
+
+    <script>
+        const form = document.getElementById("proxyForm");
+        const input = document.getElementById("urlInput");
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            let url = input.value.trim();
+
+            if (!url) return;
+
+            // Add https:// if the user doesn't type a protocol
+            if (!url.startsWith("http://") &&
+                !url.startsWith("https://")) {
+
+                // Search Google if it doesn't look like a URL
+                if (!url.includes(".") || url.includes(" ")) {
+                    url = "https://www.google.com/search?q=" +
+                          encodeURIComponent(url);
+                } else {
+                    url = "https://" + url;
+                }
+            }
+
+            /*
+             * Ultraviolet normally uses the encodeUrl function
+             * from uv.config.js.
+             */
+            try {
+                const encoded = __uv$config.encodeUrl(url);
+
+                window.location.href =
+                    __uv$config.prefix + encoded;
+
+            } catch (error) {
+                console.error(error);
+
+                // Fallback
+                window.location.href = url;
+            }
+        });
+
+        input.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                form.requestSubmit();
+            }
+        });
+    </script>
+
+    <script src="index.js"></script>
+    <script src="updates.js"></script>
+    <script src="site.js"></script>
+
+</body>
+</html>
